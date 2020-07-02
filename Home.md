@@ -14,10 +14,7 @@
   * SQL
   * MySQL
   * MongoDb
-  * Backup
-	* Auto backup
-  * Restore data
-  * Convert data
+
 ### About the plugin
 
 HopperSorter is a plugin that had been develop by SlowTomato for few months. It's a player helper plugin. HopperSorter can sort the item from the chest and then transfer the item to the block(chest, furnace or other block that has a inventory) that player set in the hopper.
