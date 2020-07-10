@@ -356,6 +356,11 @@ The world that player cannot place the hoppersorter.
 
 Default: [world_nether]
 
+#### chunk_limit
+The maximum amount of hoppersorter can be placed in a chunk
+
+Default: 10
+
 # Fuel Storage
 
 #### require_permission
