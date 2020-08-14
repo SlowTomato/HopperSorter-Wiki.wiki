@@ -25,7 +25,7 @@ HopperSorter is a plugin that had been develop by SlowTomato for few months. It'
 - [x] 1.13.x
 - [x] 1.14.x
 - [x] 1.15.x
-- [x] 1.16
+- [x] 1.16.x
 
 ### Requirements
 
