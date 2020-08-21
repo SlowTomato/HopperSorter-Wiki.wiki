@@ -502,9 +502,6 @@ The maximum amount of hopper that each worker will handle. If reached max, plugi
 
 Default: 50
 
-### strategy
-IDK?
-
 ### remove_error_worker
 Plugin will dispose the worker that has error occur, but error is rarely(nearly impossible) happen.
 
