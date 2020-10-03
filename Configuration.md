@@ -10,7 +10,7 @@
 ### Default config.yml
 ```yaml
 # Do not touch this!
-config_version: 1.0
+config_version: 1.3
 
 database:
   # Changing database type requires a server restart
@@ -24,12 +24,22 @@ database:
     root: 'hoppersorter'
     username: 'admin'
     password: 'admin'
+  options:
+    SSL: true
   messages:
-      on_loading_data: "&6[Note]\n&rServer is still fetching data from database\nThis might take some minutes"
+    on_loading_data: "&6[Note]\n&rServer is still fetching data from database\nThis might take some minutes"
 
 prefix: '&7[&6HopperSorter&7] '
 
+# Vanilla hopper only can connect from the top but not from the side
+# By setting "confusion_hopper" to false, players wont be allowed to place vanilla hoppers beside the hoppersorter to avoid confusion
+confusion_hopper: false
+
 hopper:
+
+  # The hoppersorter will be automatically enabled after placing by setting this to true
+  auto_enable: false
+
   # max power for each hoppersorter's hopper
   # set -1 for unlimited
   max_power: 300
@@ -65,12 +75,12 @@ hopper:
   # hopper's display name and lore
   hopper_item:
     display_name: '&6HopperSorter'
-      # Available placeholder {POWER}
+    # Available placeholder {POWER}
     lore:
-       - '&aPower: {POWER}'
-       - ' '
-       - '&6A helpful hopper that can sort'
-       - '&6your items!'
+      - '&aPower: {POWER}'
+      - ' '
+      - '&6A helpful hopper that can sort'
+      - '&6your items!'
   # player can't place hoppersorter in the world that listed in blacklist_world
   blacklist_world:
     - world_nether
@@ -80,12 +90,13 @@ hopper:
   chunk_limit: 10
 
 
+
 fuel_storage:
   require_permission: true
   item:
-      display_name: '&6Fuel Storage'
-      lore:
-        - ''
+    display_name: '&6Fuel Storage'
+    lore:
+      - ''
 
 particles:
   linked_block:
@@ -236,6 +247,8 @@ messages:
   hopper_blacklisted_world: '&6You can''t place hoppersorter in this world!'
   # This message will be sent to player when the hoppersorter doesn't belong to the player
   not_hopper_owner: '&cYou don''t own this hopper!'
+  give_hopper: '&6You have given a hoppersorter to {PLAYER}'
+  receive_hopper: '&6You''ve received a hoppersorter from {PLAYER}'
   # This message will be sent to player when they remove their hoppersorter
   remove_hopper: '&6You have removed the hoppersorter!'
   # This message will be sent to player when they want to transfer their hopper ownership to other ppl
@@ -288,7 +301,8 @@ messages:
   lost_hopper_access: '&c{PLAYER} has removed your access from the hopper!'
   # This message will be sent to player when the player cancel transferring ownership or adding sub user
   action_cancelled: '&6Cancelled action.'
-
+  # This message will be sent to player when the player is trying to link to a block in an island that doesn't belong to him
+  link_block_in_other_island: 'You can''t link block in other player''s island!'
 ```
 
 
