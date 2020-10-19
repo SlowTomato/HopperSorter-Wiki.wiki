@@ -11,6 +11,7 @@ hoppersorter.hopper.subusers.limit.{amount} | A maximum amount of subuser that p
 hoppersorter.hopper.linkblock.distance.{amount} | A maximun distance from the hopper to the block that player can link
 hoppersorter.hopper.smelt | have permission to enable smelt for hoppersorter
 hpppersorter.hopper.smelt.free | Smelting item won't take money
+hoppersorter.island.hopper.limit.{amount} | A maximun amount of hopper that can be placed in the island (only works for island owner)
 
 ### Admin Commands/Permissions
 Commands | Permissions | Usage
