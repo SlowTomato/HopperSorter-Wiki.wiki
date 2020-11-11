@@ -4,13 +4,12 @@
   * [Hopper](#hopper)
   * [Particle](#particle)
   * [Smelt](#smelt)
-  * [Multiple Workers](#multiple-workers)
 
 
 ### Default config.yml
 ```yaml
 # Do not touch this!
-config_version: 1.3
+config_version: 1.10
 
 database:
   # Changing database type requires a server restart
@@ -34,8 +33,18 @@ prefix: '&7[&6HopperSorter&7] '
 # Vanilla hopper only can connect from the top but not from the side
 # By setting "confusion_hopper" to false, players wont be allowed to place vanilla hoppers beside the hoppersorter to avoid confusion
 confusion_hopper: false
+# By setting "confusion_rail" to faflse, players wont be allowed to place rail on the hoppersorter
+confusion_rail: false
 
 hopper:
+  # Avoid hopper being destroy by any explosion such as creeper, tnt, etc.
+  anti_explosion:
+    # If set to false, the hopper will be dropped by the drop rate it is set below
+    enable: true
+    # Available range: 0 ~ 1.0
+    drop_rate: 0.4
+  # Avoid hopper being grieved by enderman.
+  anti_enderman_grief: true
 
   # The hoppersorter will be automatically enabled after placing by setting this to true
   auto_enable: false
@@ -55,6 +64,9 @@ hopper:
   # the amount of the item that will be transferred
   # max value: 64
   transfer_item_amount: 3
+
+  # Once the hopper can't transfer any item (either linked block is full or missing), it will check every X seconds if it is able to transfer item again
+  check_interval: 10
 
   fuel:
     material: COAL
@@ -89,7 +101,25 @@ hopper:
   # from i tested, if a chunk have around 200 hoppers, player will not receive packet from the server and caused timed out error.
   chunk_limit: 10
 
+# Ignore this if you don't have BentoBox or SuperiorSkyblock2 plugin in your server
+island:
+  # If set to true, the island members/trusted player on the island have access to all the hoppers on their island
+  member_full_access: true
+  # The limit of hopper that players can place on each island.
+  # You could give the island owner "hoppersorter.island.hopper.limit.{amount}" to bypass this
+  # set -1 for unlimited
+  hopper_limit: 10
+  # plugin will not calculate the hopper amount when player place the hopper in the world that is listed below
+  # If your server have skyblock plugin, make sure to list all the worlds except for island world into the list
+  ignored_world:
+    - world
+    - world_nether
+    - world_end
 
+# Ignore this if you don't have Lands Plugin in your server
+lands:
+  # If set to true, the trusted players on the land have access to all the hoppers on their land
+  trusted_player_full_access: true
 
 fuel_storage:
   require_permission: true
@@ -197,38 +227,6 @@ player:
   # default value: 15, set -1 for unlimited
   max_distance: 15
 
-# Warning: All the changes of worker's value require a server restart to apply!
-multiple_workers:
-  # if false, plugin will only generate 1 worker and it handle all the hopper
-  enable: true
-
-  # set -1 for unlimited workers
-  worker_size: -1
-
-  # Default value 50 hoppers per worker
-  hopper_per_worker: 50
-
-  # Few strategy to spawn workers
-  # COUNT = when hopper reach the limit (depend how many you set on worker_hopper_size), spawn a new one (ONLY looks for free hoppers if it passes worker_size limit)
-  # PERFORMANCE = you can combine workers if you can also spawn only if needed and look for free hoppers first
-  # RESPAWN = Looks for workers that take a lot of resources and crates  new worker to free load from that worker and takes same thing as performance strategy.
-  strategy: COUNT
-
-  # What should worker do when it gets error?
-  # false = remove hopper if it keeps having error to prevent some unexpected thing happen
-  remove_error_worker: true
-
-  # What should worker do when it has already transferred all the items
-  # true = just remove it from worker, will only add back if it detect there're item need to be sorted
-  # false =  Keep hopper cached in memory but in disabled state
-  remove_completed_hopper: true
-
-  # What should worker do when there is no more hopper?
-  # true = remove worker
-  # false = Keep it there but in disabled state
-  remove_completed_worker: true
-
-
 messages:
   message_with_prefix: true
   no_permission: '&4You don''t have permission to do this!'
@@ -303,6 +301,10 @@ messages:
   action_cancelled: '&6Cancelled action.'
   # This message will be sent to player when the player is trying to link to a block in an island that doesn't belong to him
   link_block_in_other_island: 'You can''t link block in other player''s island!'
+  # This message will be sent to player when the island has reached the max amount of hoppersorter that set in config.yml
+  island_reached_max_hopper: 'Your island has reached the max amount of hoppersorter!'
+  # This message will be sent to player when the player is trying to link to a block in land that he doesn't have access
+  link_block_in_other_land: 'You can''t link block in other player''s land!'
 ```
 
 
@@ -312,6 +314,32 @@ Click [here](Database)
 
 
 # Hopper
+
+####anti_explosion:
+
+`enable`
+
+If set to true, hopper won't get destroyed by any explosion
+
+Default: true
+
+`drop_rate`
+
+(Only work if disable anti_explosion)
+
+The hopper will be dropped by the drop rate it is set below. 
+
+####anti_enderman_grief
+
+Set to true to avoid hopper being grieved by enderman
+
+Default: true
+
+####auto_enable
+
+The hoppersorter will be automatically enabled after placing by setting this to true
+
+Default: true
 
 #### max_power 
 Set to `-1` for unlimited power.
@@ -330,6 +358,12 @@ Default: 8 (ticks)
 
 #### transfer_item_amount
 The amount of the item will get transferred every time.
+
+####check_interval
+
+Once the hopper can't transfer any item (either linked block is full or missing), it will check every X seconds if it is able to transfer item again
+
+Default: 10
 
 #### fuel
 
