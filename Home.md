@@ -32,3 +32,8 @@ The plugin has some requirements to able to run on the server
 
 * [Vault](https://dev.bukkit.org/projects/vault)
 * Permission Plugin (that support vault) 
+
+[**Join the discord server if you need any help**](https://discord.com/invite/FJ5Q4uN)
+
+
+
