@@ -8,7 +8,6 @@
   * [Hopper](Configuration#hopper)
   * [Particle](Configuration#particle)
   * [Smelt](Configuration#smelt)
-  * [Multiple Workers](Configuration#multiple-workers)
 
 ### About the plugin
 
