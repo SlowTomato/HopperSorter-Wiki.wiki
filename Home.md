@@ -5,9 +5,6 @@
 * [Requirements](#requirements)
 * [Commands/Permissions](Commands-Permissions)
 * [Configuration](Configuration)
-  * [Hopper](Configuration#hopper)
-  * [Particle](Configuration#particle)
-  * [Smelt](Configuration#smelt)
 
 ### About the plugin
 
