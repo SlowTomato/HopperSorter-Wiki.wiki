@@ -1,15 +1,9 @@
 # Configuration
 
-* Configuration
-  * [Hopper](#hopper)
-  * [Particle](#particle)
-  * [Smelt](#smelt)
-
-
-### Default config.yml
+#### Default config.yml
 ```yaml
 # Do not touch this!
-config_version: 1.10
+config_version: 2.0
 
 database:
   # Changing database type requires a server restart
@@ -25,6 +19,8 @@ database:
     password: 'admin'
   options:
     SSL: true
+    # missing hopper will be automatically deleted if detected
+    delete_error_data: true
   messages:
     on_loading_data: "&6[Note]\n&rServer is still fetching data from database\nThis might take some minutes"
 
@@ -33,10 +29,12 @@ prefix: '&7[&6HopperSorter&7] '
 # Vanilla hopper only can connect from the top but not from the side
 # By setting "confusion_hopper" to false, players wont be allowed to place vanilla hoppers beside the hoppersorter to avoid confusion
 confusion_hopper: false
-# By setting "confusion_rail" to faflse, players wont be allowed to place rail on the hoppersorter
-confusion_rail: false
 
 hopper:
+  # player can upgrade the hopper by using money
+  # Note: Requires economy plugin
+  upgradable: false
+
   # Avoid hopper being destroy by any explosion such as creeper, tnt, etc.
   anti_explosion:
     # If set to false, the hopper will be dropped by the drop rate it is set below
@@ -48,6 +46,9 @@ hopper:
 
   # The hoppersorter will be automatically enabled after placing by setting this to true
   auto_enable: false
+
+  # The hopper keep running even when the owner is not online
+  offline_hopper: true
 
   # max power for each hoppersorter's hopper
   # set -1 for unlimited
@@ -68,15 +69,16 @@ hopper:
   # Once the hopper can't transfer any item (either linked block is full or missing), it will check every X seconds if it is able to transfer item again
   check_interval: 10
 
+  # hopper limit for a chunk.
+  chunk_limit: 10
+
   fuel:
-    material: COAL
-    # 1 amount of the material recharge 20 power to the hopper
-    power_charge: 20
+    COAL: 20.0
+    COAL_BLOCK: 180.0
+    # To add another material just follow this format [material]: [power]
+    # REDSTONE: 300.0 (Example)
 
-  # The hopper keep running even when the owner is not online
-  offline_hopper: true
-
-  # Warning, do not open this unless you are sure this is needed.
+  # Warning, do not enable this unless you are sure this is needed.
   # This might cause the server have a big tps drop due to loading a block from a unloaded chunk!
   load_unloaded_chunk:
     # Keep hopper running even thought the hopper is in an unloaded chunk
@@ -84,49 +86,118 @@ hopper:
     # Hopper still can transfer item to the linked block that's in unloaded chunk
     block: false
 
+  # player can't place hoppersorter in the world that listed in blacklist_world
+  blacklist_world:
+    - world_nether
+
   # hopper's display name and lore
   hopper_item:
     display_name: '&6HopperSorter'
     # Available placeholder {POWER}
     lore:
       - '&aPower: {POWER}'
+      - '&aLevel: {LEVEL}'
       - ' '
       - '&6A helpful hopper that can sort'
       - '&6your items!'
-  # player can't place hoppersorter in the world that listed in blacklist_world
+
+  craft:
+    enable: false
+    # The power that hopper will have after player craft it
+    power: 0.0
+    level: 1
+    recipe:
+      ingredient:
+        1:
+          key: '$'
+          material: "HOPPER"
+        2:
+          key: '#'
+          material: "REDSTONE_BLOCK"
+          amount: 1
+        3:
+          key: '@'
+          material: "REDSTONE"
+#        To add more, copy and paste and change the key and material
+#        4:
+#          key: 'A'
+#          material: "IRON_BLOCK"
+      pattern:
+        1: "@#@"
+        2: "#$#"
+        3: "@#@"
+
+link_block:
+  # allow player to link to a block that is not in the same world with the hopper
+  allow_different_world: false
+  # player can't link the block that listed in blacklist_block
+  blacklist_block:
+    - HOPPER
+
+  # player can't link block in the world that listed in blacklist_world
   blacklist_world:
-    - world_nether
-
-  # hopper limit for a chunk. This is prevent timed-out chunk happen, which mean player will disconnect from the server if a chunk have too many ohoppersorter
-  # from i tested, if a chunk have around 200 hoppers, player will not receive packet from the server and caused timed out error.
-  chunk_limit: 10
-
-# Ignore this if you don't have BentoBox or SuperiorSkyblock2 plugin in your server
-island:
-  # If set to true, the island members/trusted player on the island have access to all the hoppers on their island
-  member_full_access: true
-  # The limit of hopper that players can place on each island.
-  # You could give the island owner "hoppersorter.island.hopper.limit.{amount}" to bypass this
-  # set -1 for unlimited
-  hopper_limit: 10
-  # plugin will not calculate the hopper amount when player place the hopper in the world that is listed below
-  # If your server have skyblock plugin, make sure to list all the worlds except for island world into the list
-  ignored_world:
-    - world
     - world_nether
     - world_end
 
-# Ignore this if you don't have Lands Plugin in your server
-lands:
-  # If set to true, the trusted players on the land have access to all the hoppers on their land
-  trusted_player_full_access: true
-
 fuel_storage:
   require_permission: true
+
+  anti_explosion:
+    enable: true
+    drop_rate: 0.4
+  anti_enderman_grief: true
+
   item:
     display_name: '&6Fuel Storage'
     lore:
       - ''
+
+  craft:
+    enable: false
+    recipe:
+      ingredient:
+        1:
+          key: '$'
+          material: "CHEST"
+          amount: 1
+        2:
+          key: '#'
+          material: "COAL_BLOCK"
+          amount: 1
+      pattern:
+        1: " # "
+        2: "#$#"
+        3: " # "
+
+smelt:
+  enable: true
+
+  # player require 'hoppersorter.hopper.smelt' for the hopper able to smelt item
+  require_permission: true
+
+  # Format {BLOCK}.{seconds}
+  durations:
+    # will use this value if the item doesn't being listed
+    default: 1
+    list:
+      - SAND.1
+      - IRON_ORE.5
+    #- GOLD_ORE.10
+
+  consumption:
+    # power take for each smelt
+    power: 0.25
+
+    # Mods
+    # DISABLED = don't charge balance
+    # ENABLED = charge n amount of balance per 1 ore
+    # Requires Vault and an Economy plugin (e.g EssentialsX )
+    economy:
+      # false = don't charge balance
+      # true = charge X amount of balance per smelt
+      enable: true
+      price: 100.0
+
 
 particles:
   linked_block:
@@ -162,47 +233,25 @@ particles:
   hopper:
     enable: true
 
-link_block:
-  # allow player to link to a block that is not in the same world with the hopper
-  allow_different_world: false
-  # player can't link the block that listed in blacklist_block
-  blacklist_block:
-    - HOPPER
-
-  # player can't link block in the world that listed in blacklist_world
-  blacklist_world:
+# Ignore this if you don't have BentoBox or SuperiorSkyblock2 plugin in your server
+island:
+  # If set to true, the island members/trusted player on the island have access to all the hoppers on their island
+  member_full_access: true
+  # The limit of hopper that players can place on each island.
+  # You could give the island owner "hoppersorter.island.hopper.limit.{amount}" to bypass this
+  # set -1 for unlimited
+  hopper_limit: 10
+  # plugin will not calculate the hopper amount when player place the hopper in the world that is listed below
+  # If your server have skyblock plugin, make sure to list all the worlds except for island world into the list
+  ignored_world:
+    - world
     - world_nether
     - world_end
 
-
-smelt:
-  enable: true
-
-  # player require 'hoppersorter.hopper.smelt' for the hopper able to smelt item
-  require_permission: true
-
-  # Format {BLOCK}.{seconds}
-  durations:
-    # will use this value if the item doesn't being listed
-    default: 1
-    list:
-      - SAND.1
-      - IRON_ORE.5
-    #- GOLD_ORE.10
-
-  consumption:
-    # power take for each smelt
-    power: 0.25
-
-    # Mods
-    # DISABLED = don't charge balance
-    # ENABLED = charge n amount of balance per 1 ore
-    # Requires Vault and an Economy plugin (e.g EssentialsX )
-    economy:
-      # false = don't charge balance
-      # true = charge X amount of balance per smelt
-      enable: true
-      price: 100.0
+# Ignore this if you don't have Lands Plugin in your server
+lands:
+  # If set to true, the trusted players on the land have access to all the hoppers on their land
+  trusted_player_full_access: true
 
 player:
   # the default hoppersorter limit that each player can put
@@ -237,10 +286,12 @@ messages:
   reading_chunk: '&cCurrent chunk is being reading, please wait for a moment'
   # This message will be sent to player when the player trying to transfer ownership / add an subuser that is not online in the server
   player_not_online: '&c{PLAYER} is not online!'
+  already_have_fuel_chest: '&6You already have a fuel chest placed some where!'
   # This message will be sent to player when the player reaches the hopper limit
   reached_hopper_limit: '&6You have reached the hopper limit!'
   # This message will be sent to player when the player's hoppersorter reached the material limit
   reached_material_limit: '&6You have reached the material limit!'
+  reached_block_limit: '&6You have reached the block limit!'
   # This message will be sent to player when the player is tryign to put hoppersorter in a blacklisted world
   hopper_blacklisted_world: '&6You can''t place hoppersorter in this world!'
   # This message will be sent to player when the hoppersorter doesn't belong to the player
@@ -255,14 +306,16 @@ messages:
   transfer_ownership_ownself: '&cYou can''t transfer the ownership to yourself!'
   # This message will be sent to player when they successfully transfer ownership to other player
   transfer_ownership_succeed: '&aYou have transferred ownership to {PLAYER}.'
+  target_reached_max_hopper: 'The player has reached hopper limit!'
+  received_ownership: '{PLAYER} has given you his hoppersorter ownership!'
   change_material: '&6You have changed {OLD_MATERIAL} to {NEW_MATERIAL}.'
   change_material_exists: '&6The material you trying to change to is already existed!'
   # This message will be sent to player when they remove a linked material from their hoppersorter
   remove_material: '&6You have removed {MATERIAL} from the hoppersorter!'
   # This message will be sent to player when the player choose to link the item to storage, aka chest, barrel, shulker box, etc.
-  select_storage_block: '&6Please select a chest/barrel/shulkerbox'
+  select_storage_block: '&6Please select a chest/barrel/shulkerbox. Shift + Left Click in the air to stop linking'
   # This message will be sent to player when the player choose to link the item to furnace, aka furnace, smoker, etc.
-  select_furnace_block: '&6Please select a furnace/smoker'
+  select_furnace_block: '&6Please select a furnace/smoker. Shift + Left Click in the air to stop linking'
   # This message will be sent to player when the player is trying to link a block that is not in the same world with the hopper
   link_block_different_world: '&cYou can''t link to a block that is not in the same world with the hopper!'
   # This message will be sent to player when the player is tyring to link a block that is blacklisted (for example if shulker box is blacklsited, player can't link material to it)
@@ -273,14 +326,11 @@ messages:
   link_to_hoppersorter: '&cYou can''t link to hoppersorter!'
   # This message will be sent to player when the player successfully link the material to a block
   link_block: '&6You have linked {MATERIAL} to {BLOCK}!'
+  change_destination: 'You''ve changed block that hoppersorter will transfer unsortable item to {BLOCK}!'
   # This message will be sent to player if player is trying to link the same block again
   already_linked: '&cYou have already linked to this block, please try other block!'
   # This message will be sent to player if they cancel the link block action
   cancel_link_block: '&6You have cancelled linking new block'
-  # This message will be sent to player if they choose to link to storage (chest, barrel, shulker box, etc)
-  link_storage: '&Available blocks: chest, barrel, shulker box'
-  # This message will be sent to player if they chosoe to link to furnace (furnace, smoker, etc)
-  link_furnace: '&Available blocks: furnace, smoker'
   #This message will be sent to player if they trying to link a block that the distance between block and hopper are bigger than the default/permission that player have
   link_reached_max_distance: '&cYou can''t link more than {DISTANCE} block away!'
   # This message will be sent to player when the player want to add a new sub user
@@ -305,227 +355,5 @@ messages:
   island_reached_max_hopper: 'Your island has reached the max amount of hoppersorter!'
   # This message will be sent to player when the player is trying to link to a block in land that he doesn't have access
   link_block_in_other_land: 'You can''t link block in other player''s land!'
+  upgrade_hopper: 'You have upgraded you hopper to {LEVEL} level!'
 ```
-
-
-# Database
- 
-Click [here](Database)
-
-
-# Hopper
-
-####anti_explosion:
-
-`enable`
-
-If set to true, hopper won't get destroyed by any explosion
-
-Default: true
-
-`drop_rate`
-
-(Only work if disable anti_explosion)
-
-The hopper will be dropped by the drop rate it is set below. 
-
-####anti_enderman_grief
-
-Set to true to avoid hopper being grieved by enderman
-
-Default: true
-
-####auto_enable
-
-The hoppersorter will be automatically enabled after placing by setting this to true
-
-Default: true
-
-#### max_power 
-Set to `-1` for unlimited power.
-
-Default: `300.0`
-
-#### transfer_item_cost
-The power that will be taken while transferring item.
-
-Default value: 0.2
-
-#### transfer_item_tick
-The speed that hopper will transfer the item.
-
-Default: 8 (ticks)
-
-#### transfer_item_amount
-The amount of the item will get transferred every time.
-
-####check_interval
-
-Once the hopper can't transfer any item (either linked block is full or missing), it will check every X seconds if it is able to transfer item again
-
-Default: 10
-
-#### fuel
-
-`material`
-
-The material that player use to recharge the power.
-
-Default: COAL
-
-`power_charge`
-
-The amount the of the power will get recharged after player using the fuel.
-
-#### offline_hopper
-Hopper willstill sort item if the hopper owner is offline
-
-Default: true
-
-#### load_unloaded_chunk
-`hopper`
-
-Allow hopper run even it is in an unloaded chunk.
-```diff
-- This will cause lag!
-```
-Default: false
-
-`block`
-
-Allow hopper to transfer the item to the block that is in an unloaded chunk.
-```diff
-- This will cause lag!
-```
-Default: false
-
-#### blacklist_world
-The world that player cannot place the hoppersorter.
-
-Default: [world_nether]
-
-#### chunk_limit
-The maximum amount of hoppersorter can be placed in a chunk
-
-Default: 10
-
-# Fuel Storage
-
-#### require_permission
-If player requires permission `hoppersorter.fuelstorage` to be able to put fuel storage.
-
-Default: true
-
-# Particles
-This particle is for showing the blocks that hopper linked.
-
-#### interval
-The speed that the particle will be spawned again. Using `ticks` as format (20 ticks = 1 second)
-
-Default: 20
-
-#### line
-A line particle from hopper to the block.
-
-`min_distance`
-
-The particle will not be spawned if the distance between hopper and block is less than the value.
-
-Default: 5
-
-`max_distance`
-
-The particle will not be spawned if the distance between hopper and block is bigger than the value.
-
-Default: 25
-
-# Link Block
-
-### blacklist_block
-Player cannot link to the block that is blacklisted.
-
-Default: [HOPPER]
-
-### blacklist_world
-Player cannot link to the block that is in blacklisted world.
-
-Default: [world_nether, world_end]
-
-# Smelt
-
-### enable
-Set to true to allow player to use the smelt feature.
-
-Default: true
-
-### require_permission
-If player requires permission `hoppersorter.smelt` to able to use smelt feature.
-
-Default: true
-
-### durations
-
-`default`
-
-The default time for smelting an item. Using `second` as format.
-
-Default: 1
-
-`list`
-
-Format: `[MATERIAL].[TIME]`
-
-Using default setting as example, sand will take 1 second to smelt, iron_ore will take 5 second to smelt before transferring to the block that is linked to.
-
-Default: [SAND.1, IRON_ORE.5]
-
-### consumption
-
-`power`
-
-the power that will be taken while smelting an item
-
-Default: 0.25
-
-`economy`
-
-Requires an economy plugin and [Vault](https://dev.bukkit.org/projects/vault).
-
-Plugin will automatic set to false if the server does not have any economy plugin.
-
-# Player
-
-### max_hopper
-The default max amount of the hoppers that player can put.
-
-Give `hoppersorter.hopper.limit.{amount}` permission to player to override this.
-
-Default: 5
-
-### max_material_each_hopper
-The default max amount of material that player can link for each hopper
-
-Give `hoppersorter.hopper.material.limit.{amount}` permission to player to override this.
-
-Default: 3
-
-### max_subuser
-The default max amount of sub user that player can add for each hopper.
-
-Give `hoppersorter.hopper.subuser.limit.{amount}` permission to player to override this.
-
-Default: 3
-
-### max_block
-The default max amount of the block that player can link for each material.
-
-Give `hoppersorter.hopper.linkblock.limit.{amount}` permission to player to override this.
-
-Default: 5
-
-### max_distance
-The default max distance between hopper and block that player can link.
-
-Give `hoppersorter.hopper.linkblock.distance.{distance}` permission to player to override this.
-
-Default: 10
