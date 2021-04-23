@@ -20,7 +20,7 @@ Commands | Permissions | Usage
 /hoppersorter reload | hoppersorter.admin.reload | Reload all the configs
 /hoppersorter givehopper [player] [power] [amount] [level] | hoppersorter.admin.hopper | Give a hoppersorter to a player
 /hoppersorter givechest [player] | hoppersorter.admin.chest | Give a fuel storage to a player
-/hoppersorter lock [player] [type] [reason] | hoppersorter.admin.pause | lock player's hoppers with a given reason. For more information click [here](https://www.google.com/)
+/hoppersorter lock [player] [type] [reason] | hoppersorter.admin.pause | lock player's hoppers with a given reason.
 /hoppersorter unlock [player] | hoppersorter.admin.resume | Unlock player's hoppers
 /hoppersorter stopall | hoppersorter.admin.pauseall | Pause all the hoppersorter 
 /hoppersorter resumeall | hoppersorter.admin.resumeall | Resume all the hoppersorter 
