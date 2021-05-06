@@ -26,4 +26,4 @@ Commands | Permissions | Usage
 /hoppersorter resumeall | hoppersorter.admin.resumeall | Resume all the hoppersorter 
 /hoppersorter info | hoppersorter.admin.info | Show the current amount of hoppersorter are activated in the server
 /hoppersorter version | hoppersorter.admin.version | Check the plugin version
-| - | hoppersorter.admin.bypass | Have access to all hoppersorter
+| - | hoppersorter.admin.bypass | Have access to all hopper and able to link block in other player's island
