@@ -3,7 +3,7 @@
 * [About the plugin](#about-the-plugin)
 * [Supported server version](#supported-version)
 * [Requirements](#requirements)
-* [Commands/Permissions](Commands-Permissions)
+* [Commands/Permissions](Commands-&-Permissions)
 * [Configuration](Configuration)
 
 ### About the plugin
