@@ -3,7 +3,12 @@
 #### Default config.yml
 ```yaml
 # Do not touch this!
-config_version: 2.0
+config_version: 2.3
+
+# The plugin you want to use to translate the material's and block's name in message
+# Supported plugin: LangUtils, LocaleLib
+# Leave empty if you are not going to use any of them
+lang_plugin: ''
 
 database:
   # Changing database type requires a server restart
@@ -19,8 +24,41 @@ database:
     password: 'admin'
   options:
     SSL: true
-    # missing hopper will be automatically deleted if detected
-    delete_error_data: true
+    error_data:
+      hopper:
+        # If you see an error "Failed to load hopper[<location>]. Reason: The <world> doesn't exist!"
+        # That means a hopper located in a world that doesn't exist
+        # If you are using player world plugin that the world will not get loaded until player join the server
+        # We recommend you use IGNORE for the action
+        #
+        # IGNORE - the plugin will not do any action to the data
+        # DELETE - the plugin will remove the data from database
+        invalid_world: IGNORE
+        # If you see a error "Failed to load hopper[<location>]. Reason: The block is not a hopper!"
+        # This error rarely happen unless the block get modified by other plugin
+        # We recommend using DELETE instead of REPLACE in this situation
+        #
+        # IGNORE - the plugin will not do any action to the data
+        # DELETE - the plugin will remove the data from database
+        # REPLACE - replace the block back to hopper
+        not_hopper: IGNORE
+      fuel_chest:
+        # If you see an error "Failed to setup fuel chest at <location>. Reason: The <world> doesn't exist!"
+        # That means a fuel chest located in a world that doesn't exist
+        # If you are using player world plugin that the world will not get loaded until player join the server
+        # We recommend you use IGNORE for the action
+        #
+        # IGNORE - the plugin will not do any action to the data
+        # DELETE - the plugin will remove the data from database
+        invalid_world: IGNORE
+        # If you see an error "Failed to setup fuel chest at <location>. Reason: The block is not a chest!"
+        # This error rarely happen unless the block get modified by other plugin
+        # We recommend using DELETE instead of REPLACE in this situation
+        #
+        # IGNORE - the plugin will not do any action to the data
+        # DELETE - the plugin will remove the data from database
+        # REPLACE - replace the block back to chest
+        not_chest: IGNORE
   messages:
     on_loading_data: "&6[Note]\n&rServer is still fetching data from database\nThis might take some minutes"
 
@@ -34,6 +72,12 @@ hopper:
   # player can upgrade the hopper by using money
   # Note: Requires economy plugin
   upgradable: false
+
+  # Ability for hopper enable state to be overridden by redstone power
+  # This is so that you don't always have to go to the hopper GUI
+  redstone_override:
+    enabled: true
+    auto_enable: true
 
   # Avoid hopper being destroy by any explosion such as creeper, tnt, etc.
   anti_explosion:
@@ -326,9 +370,13 @@ messages:
   link_to_hoppersorter: '&cYou can''t link to hoppersorter!'
   # This message will be sent to player when the player successfully link the material to a block
   link_block: '&6You have linked {MATERIAL} to {BLOCK}!'
-  change_destination: 'You''ve changed block that hoppersorter will transfer unsortable item to {BLOCK}!'
+  # This message will be sent to player when the player successfully link the material to void
+  link_void: '&6You have linked {MATERIAL} to void!'
+  change_destination: '&7You''ve changed block that hoppersorter will transfer unsortable item to {BLOCK}!'
+  change_destination_void: '&7From now the hoppersorter will throw the unsortable items to void!'
   # This message will be sent to player if player is trying to link the same block again
   already_linked: '&cYou have already linked to this block, please try other block!'
+  already_linked_void: '&cYou have already this material to void!'
   # This message will be sent to player if they cancel the link block action
   cancel_link_block: '&6You have cancelled linking new block'
   #This message will be sent to player if they trying to link a block that the distance between block and hopper are bigger than the default/permission that player have
