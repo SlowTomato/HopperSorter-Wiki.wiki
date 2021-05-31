@@ -5,7 +5,7 @@
 Permissions | Usage
 ----------- | -----
 hoppersorter.hopper.place | permission to place hoppersorter
-hoppersorter.hopper.limit[amount] | X amount of the hoppersorter that player can place
+hoppersorter.hopper.limit.{amount} | X amount of the hoppersorter that player can place
 hoppersorter.hopper.material.limit.{amount} | A maximum amount of material that player can link for each hopper
 hoppersorter.hopper.linkblock.limit.{amount} | A maximum amount of block that player can link for each material
 hoppersorter.hopper.subusers.limit.{amount} | A maximum amount of subuser that player can add for each hopper
