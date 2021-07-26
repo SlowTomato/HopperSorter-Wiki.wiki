@@ -3,7 +3,7 @@
 #### Default config.yml
 ```yaml
 # Do not touch this!
-config_version: 2.3
+config_version: 2.5
 
 # The plugin you want to use to translate the material's and block's name in message
 # Supported plugin: LangUtils, LocaleLib
@@ -14,8 +14,8 @@ database:
   # Changing database type requires a server restart
   # Support YAML, SQL, MYSQL, MARIADB, MONGODB
   type: YAML
-  # You can ignore the settings below if you are using YAML or SQL
-  # Feel free to join our discord and ask for help if you meet some problems
+  # You can ignore the settings for connection if you are using YAML or SQL
+  # Feel free to join our discord and ask for help if you have issue
   connection:
     host: 127.0.0.1
     port: 1433
@@ -122,14 +122,6 @@ hopper:
     # To add another material just follow this format [material]: [power]
     # REDSTONE: 300.0 (Example)
 
-  # Warning, do not enable this unless you are sure this is needed.
-  # This might cause the server have a big tps drop due to loading a block from a unloaded chunk!
-  load_unloaded_chunk:
-    # Keep hopper running even thought the hopper is in an unloaded chunk
-    hopper: false
-    # Hopper still can transfer item to the linked block that's in unloaded chunk
-    block: false
-
   # player can't place hoppersorter in the world that listed in blacklist_world
   blacklist_world:
     - world_nether
@@ -186,9 +178,14 @@ link_block:
 fuel_storage:
   require_permission: true
 
+  # Avoid fuel chest being destroy by any explosion such as creeper, tnt, etc.
   anti_explosion:
+    # If set to false, the hopper will be dropped by the drop rate it is set below
     enable: true
+    # Available range: 0 ~ 1.0
     drop_rate: 0.4
+
+  # Avoid hopper being grieved by enderman.
   anti_enderman_grief: true
 
   item:
@@ -212,6 +209,29 @@ fuel_storage:
         1: " # "
         2: "#$#"
         3: " # "
+
+item_suction:
+  # If set to true, player is required to have "hoppersorter.hopper.itemsuction" permission
+  # to able to enable item suction for their hoppers.
+  require_permission: false
+  enable: true
+  # item suction will auto enable after player place the hopper
+  auto_enable: true
+  # Hopper will pick up the item around it every X ticks
+  tick: 60
+  # the default range that hopper can pick the item up
+  # default value: 3.0
+  range: 3.0
+  power_consumption:
+    enable: true
+    amount: 2.5
+
+  particle:
+    enable: true
+    color:
+      red: 75
+      green: 0
+      blue: 130
 
 smelt:
   enable: true
@@ -282,7 +302,7 @@ island:
   # If set to true, the island members/trusted player on the island have access to all the hoppers on their island
   member_full_access: true
   # The limit of hopper that players can place on each island.
-  # You could give the island owner "hoppersorter.island.hopper.limit.{amount}" to bypass this
+  # You could give the island owner "hoppersorter.island.hopper.limit.{amount}" to override this
   # set -1 for unlimited
   hopper_limit: 10
   # plugin will not calculate the hopper amount when player place the hopper in the world that is listed below
@@ -299,24 +319,24 @@ lands:
 
 player:
   # the default hoppersorter limit that each player can put
-  # can use hoppersorter.limit.{amount} to bypass this
+  # can give player "hoppersorter.limit.{amount}" permission to override this
   # default value: 5, set -1 for unlimited
   max_hopper: 5
 
   # A limit amount of material that player can set in the hopper
-  # Can use hoppersorter.hopper.material.limit.{amount} to bypass this
+  # Can give player hoppersorter.hopper.material.limit.{amount} permission to override this
   # default value: 3, set -1 for unlimited
   max_material_each_hopper: 3
   # The maximum amount of sub user that player can add per hopper
-  # Can use hoppersorter.hopper.subuser.limit.{amount} to bypass this
+  # Can give player hoppersorter.hopper.subuser.limit.{amount} permission to override this
   # default value: 3, set -1 for unlimited
   max_subuser: 3
   # The maximum amount of block that player can link per material
-  # Can use hoppersorter.hopper.linkblock.limit.{amount} to bypass this
+  # Can give player hoppersorter.hopper.linkblock.limit.{amount} permission to override this
   # default value: 5, set -1 for unlimited
   max_block: 5
   # The maximum distance between the block and hopper that player can link
-  # Can use hoppersorter.hopper.linkblock.distance.{amount} to bypass this
+  # Can give player hoppersorter.hopper.linkblock.distance.{amount} permission to override this
   # default value: 15, set -1 for unlimited
   max_distance: 15
 
