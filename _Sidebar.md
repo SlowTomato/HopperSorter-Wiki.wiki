@@ -9,5 +9,5 @@
 * [Admin permissions](https://github.com/SlowTomato/HopperSorter_public/wiki/Commands-&-Permissions#admin-commandspermissions)
 
 Configuration
-* [Default config.yml](https://github.com/SlowTomato/HopperSorter_public/wiki/Configuration#default-configyml)
+* [Default config.yml](https://github.com/SlowTomato/HopperSorter_public/wiki/Default-config.yml)
 * [How to add custom head into GUI](https://github.com/SlowTomato/HopperSorter_public/wiki/How-to-add-custom-head-into-gui)
