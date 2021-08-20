@@ -1,6 +1,3 @@
-# Configuration
-
-#### Default config.yml
 ```yaml
 # Do not touch this!
 config_version: 2.5
