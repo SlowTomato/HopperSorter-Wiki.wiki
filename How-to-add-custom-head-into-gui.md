@@ -1,4 +1,4 @@
-Supported custom head plugin:
+### Supported custom head plugin
 *  HeadDatabase
 
 
