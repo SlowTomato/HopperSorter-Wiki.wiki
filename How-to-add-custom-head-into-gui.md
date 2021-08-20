@@ -78,7 +78,8 @@ If your server is running on below 1.12 (1.8 to 1.11). You have 3 ways to add cu
 ```yaml
 item:
   material: SKULL_ITEM
-  data: 3
+  # Make sure the number for data is '3'!
+  data: 3 
   # Add this line if you want to use a custom head
   skull_data: player:<name>
   amount: 1
@@ -92,6 +93,7 @@ item:
 ```yaml
 item:
   material: SKULL_ITEM
+  # Make sure the number for data is '3'!
   data: 3
   # Add this line if you want to use a custom head
   skull_data: base64:<value>
@@ -106,6 +108,7 @@ item:
 ```yaml
 item:
   material: SKULL_ITEM
+  # Make sure the number for data is '3'!
   data: 3
   # Add this line if you want to use a custom head
   skull_data: headdatabase:<value>
