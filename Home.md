@@ -27,7 +27,7 @@ HopperSorter is a plugin that had been develop by SlowTomato for few months. Hop
 ### Supported Database
 
 - Yaml
-- Sql
+- Sqlite
 - MySql
 - MongoDb
 - MariaDb
