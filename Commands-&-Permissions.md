@@ -10,7 +10,7 @@ For example `hoppersorter.hopper.limit.5`, the players can only have 5 hopper pl
 
 For example `hoppersorter.hopper.limit.-1`, the players can place infinity hopper.
 
-Note: If you are not using [LuckPerms](https://www.spigotmc.org/resources/luckperms.28140/), make sure to add the value into `permissions.yml` in order to make them work! To know more about how to work with permissions.yml, check this
+Note: If you are not using [LuckPerms](https://www.spigotmc.org/resources/luckperms.28140/), make sure to add the value into `permissions.yml` in order to make them work! To know more about how to work with permissions.yml, check [this](https://github.com/SlowTomato/HopperSorter-Wiki/wiki/Permissions-file)
 
 Permissions | Usage |
 ----------- | ----- |
