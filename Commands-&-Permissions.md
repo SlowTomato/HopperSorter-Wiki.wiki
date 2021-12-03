@@ -12,6 +12,8 @@ For example `hoppersorter.hopper.limit.-1`, the players can place infinity hoppe
 
 Note: If you are not using [LuckPerms](https://www.spigotmc.org/resources/luckperms.28140/), make sure to add the value into `permissions.yml` in order to make them work! To know more about how to work with permissions.yml, check [this](https://github.com/SlowTomato/HopperSorter-Wiki/wiki/Permissions-file)
 
+If player doesn't have these permissions (e.g `hoppersorter.hopper.limit.10`), it will read the value from what you have set in config.yml.
+
 Permissions | Usage |
 ----------- | ----- |
 hoppersorter.hopper.place | Able to place hoppersorter. |
