@@ -1,5 +1,5 @@
 ## Introduction
-As you can see there's a `permissions.yml` in the Hoppersorter folder, you don't have to edit it unless you are not using [LuckPerms](https://www.spigotmc.org/resources/luckperms.28140/)
+As you can see there's a `permissions.yml` in the Hoppersorter folder. If you are not using [LuckPerms](https://www.spigotmc.org/resources/luckperms.28140/), you are required to edit this file in order to make your custom value that is used in permission) to work.
 
 ## Getting started
 This is the default `permissions.yml` you can find from the plugin folder.
