@@ -6,6 +6,7 @@
 
 [Commands & Permissions](https://github.com/SlowTomato/HopperSorter_public/wiki/Commands-&-Permissions#commandspermissions)
 * [Player permissions](https://github.com/SlowTomato/HopperSorter_public/wiki/Commands-&-Permissions#player-permissions)
+   * [Permission file](https://github.com/SlowTomato/HopperSorter-Wiki/wiki/Permissions-file)
 * [Admin permissions](https://github.com/SlowTomato/HopperSorter_public/wiki/Commands-&-Permissions#admin-commandspermissions)
 
 Configuration
