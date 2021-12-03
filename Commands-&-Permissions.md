@@ -14,20 +14,22 @@ Note: If you are not using [LuckPerms](https://www.spigotmc.org/resources/luckpe
 
 Permissions | Usage |
 ----------- | ----- |
-hoppersorter.hopper.place | permission to place hoppersorter |
-hoppersorter.hopper.power.\<value\> | The maximum power that player's hopper can have. <br /> `-1` is allowed for the value |
-hoppersorter.hopper.limit.\<value\> | X amount of the hoppersorter that player can place. <br /> `-1` is allowed for the value |
-hoppersorter.hopper.material.limit.\<value\> | The maximum amount of material that player can link for each hopper. <br /> `-1` is allowed for the value |
-hoppersorter.hopper.linkblock.limit.\<value\> | The maximum amount of block that player can link for each material. <br /> `-1` is allowed for the value |
-hoppersorter.hopper.subusers.limit.\<value\> | The maximum amount of subuser that player can add for each hopper. <br /> `-1` is allowed for the value |
-hoppersorter.hopper.linkblock.distance.\<value\> | The maximun distance from the hopper to the block that player can link. <br /> `-1` is allowed for the value |
-hoppersorter.hopper.smelt | allow to enable smelt for hoppersorter |
-hpppersorter.hopper.smelt.free | Smelting item won't take money |
-hoppersorter.island.hopper.limit.\<value\> | The maximum amount of hopper that can be placed in the island (only works for the owner of the island). <br /> `-1` is allowed for the value |
-hoppersorter.hopper.itemsuction | Allow player to use item suction for their hoppers |
-hoppersorter.hopper.itemsuction.range.\<value\> | The range for the item suction |
-hoppersorter.hopper.itemsuction.speed.\<value\> | The speed for the item suction |
-hoppersorter.hopper.itemsuction.amount.\<value\> | The amount of itemstack it will take in each wave |
+hoppersorter.hopper.place | Able to place hoppersorter. |
+hoppersorter.hopper.power.\<value\> | The maximum power that player's hopper can have. <br /> `-1` is allowed for the value. |
+hoppersorter.hopper.limit.\<value\> | X amount of the hoppersorter that player can place. <br /> `-1` is allowed for the value. |
+hoppersorter.hopper.transfer.speed.\<value\> | The speed for item transferring. <br /> The type of value for here is tick. (20 ticks = 1 second)|
+hoppersorter.hopper.transfer.amount.\<value\> | The amount of item the hopper transfers each time.|
+hoppersorter.hopper.material.limit.\<value\> | The maximum amount of material that player can link for each hopper. <br /> `-1` is allowed for the value. |
+hoppersorter.hopper.linkblock.limit.\<value\> | The maximum amount of block that player can link for each material. <br /> `-1` is allowed for the value. |
+hoppersorter.hopper.subusers.limit.\<value\> | The maximum amount of subuser that player can add for each hopper. <br /> `-1` is allowed for the value. |
+hoppersorter.hopper.linkblock.distance.\<value\> | The maximun distance from the hopper to the block that player can link. <br /> `-1` is allowed for the value. |
+hoppersorter.hopper.smelt | allow to enable smelt for hoppersorter. |
+hpppersorter.hopper.smelt.free | Smelting item won't take money. |
+hoppersorter.island.hopper.limit.\<value\> | The maximum amount of hopper that can be placed in the island (only works for the owner of the island). <br /> `-1` is allowed for the value. |
+hoppersorter.hopper.itemsuction | Allow player to use item suction for their hoppers. |
+hoppersorter.hopper.itemsuction.range.\<value\> | The range for the item suction. |
+hoppersorter.hopper.itemsuction.speed.\<value\> | The speed for the item suction. <br /> The type of value for here is tick. (20 ticks = 1 second) |
+hoppersorter.hopper.itemsuction.amount.\<value\> | The amount of itemstack it will take in each wave. |
 
 ### Admin Commands/Permissions
 Commands | Permissions | Usage
