@@ -14,6 +14,7 @@ If your server is running on above 1.12 (1.12 to latest version). You have 4 way
 * [Using HeadDatabase](#headdatabase-plugin)
 
 #### Player name
+Note: replace `<name>` to the player's name. (e.g `player:example_player`)
 ```yaml
 item:
   material: PLAYER_HEAD
@@ -27,6 +28,7 @@ item:
 ```
 
 #### Player UUID
+Note: replace `<uuid>` to player's uuid. (e.g `player:c2b4ffee-bddf-47e5-a963-25621c17016a`)
 ```yaml
 item:
   material: PLAYER_HEAD
@@ -40,6 +42,7 @@ item:
 ```
 
 #### Base64
+Note: replace `<value>` to base64. (e.g `base64:eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjBmMzM0YTlmMDU3NjA4YTQ3ZDM1MTVkOTZkYTA5YjUzYmJmYTM2YjdjYTM0MWI5NDgzY2Y1NzIwZGZiYjllOSJ9fX0=`)
 ```yaml
 item:
   material: PLAYER_HEAD
@@ -53,6 +56,7 @@ item:
 ```
 
 #### HeadDatabase plugin
+Note: replace `<value>` to the head id. (e.g `headdatabase:48535`)
 ```yaml
 item:
   material: PLAYER_HEAD
@@ -75,6 +79,7 @@ If your server is running on below 1.12 (1.8 to 1.11). You have 3 ways to add cu
 * [Using HeadDatabase](#headdatabase-plugin-1)
 
 #### Player name
+Note: replace `<name>` to the player's name. (e.g `player:example_player`)
 ```yaml
 item:
   material: SKULL_ITEM
@@ -90,6 +95,7 @@ item:
 ```
 
 #### Base64
+Note: replace `<value>` to base64. (e.g `base64:eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjBmMzM0YTlmMDU3NjA4YTQ3ZDM1MTVkOTZkYTA5YjUzYmJmYTM2YjdjYTM0MWI5NDgzY2Y1NzIwZGZiYjllOSJ9fX0=`)
 ```yaml
 item:
   material: SKULL_ITEM
@@ -105,6 +111,7 @@ item:
 ```
 
 #### HeadDatabase plugin
+Note: replace `<value>` to the head id. (e.g `headdatabase:48535`)
 ```yaml
 item:
   material: SKULL_ITEM
