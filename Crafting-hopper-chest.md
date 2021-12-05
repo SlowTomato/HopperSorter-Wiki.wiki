@@ -16,7 +16,6 @@ hopper:
         2:
           key: '#'
           material: "REDSTONE_BLOCK"
-          amount: 1
         3:
           key: '@'
           material: "REDSTONE"
@@ -33,11 +32,9 @@ fuel_storage:
         1:
           key: '$'
           material: "CHEST"
-          amount: 1
         2:
           key: '#'
           material: "COAL_BLOCK"
-          amount: 1
       pattern:
         1: " # "
         2: "#$#"
