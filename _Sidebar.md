@@ -9,6 +9,10 @@
    * [Permission file](https://github.com/SlowTomato/HopperSorter-Wiki/wiki/Permissions-file)
 * [Admin permissions](https://github.com/SlowTomato/HopperSorter_public/wiki/Commands-&-Permissions#admin-commandspermissions)
 
+Plugin Usage
+* [Getting a hopper/chest](https://github.com/SlowTomato/HopperSorter-Wiki/wiki/Getting-hoppers-fuel-chest)
+* [Craft hopper/chest & Edit recipe](https://github.com/SlowTomato/HopperSorter-Wiki/wiki/Crafting-hopper-chest)
+
 Configuration
 * [Default config.yml](https://github.com/SlowTomato/HopperSorter_public/wiki/Default-config.yml)
 * [How to add custom head into GUI](https://github.com/SlowTomato/HopperSorter_public/wiki/How-to-add-custom-head-into-gui)
