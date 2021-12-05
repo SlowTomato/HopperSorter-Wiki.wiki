@@ -1,0 +1,1 @@
+Having issue with the plugin? Join the [discord server](https://discord.com/invite/FJ5Q4uN)!
