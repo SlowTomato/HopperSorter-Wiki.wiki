@@ -83,7 +83,7 @@ Now you can add the new ingredient into the pattern. For example
         2: "O$O" # <-- 
         3: "@#@"
 ```
-After that, restart the server, the recipe will be updated to this.
+After that, if your server is 1.16 or above, you can update your recipe by using `/hoppersorter reload` command, else you have to restart your server in order to update the recipe.
 
 ![](https://imgur.com/i0N83d2.png)
 
