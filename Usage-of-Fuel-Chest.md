@@ -12,4 +12,6 @@ When the hopper doesn't have enough power to transfer the item, it will automati
 
 Without fuel chest, player has to manually go to each hopper and give the fuel to the hopper.
 
-Note: Each player can only place 1 fuel chest. Once the player place the chest, all his hoppers will automatically takes fuel from that chest when it is out of power
+`
+Note: Each player can only place 1 fuel chest. Once the player place the chest, all his hoppers will automatically takes fuel from that chest when it is out 
+`
