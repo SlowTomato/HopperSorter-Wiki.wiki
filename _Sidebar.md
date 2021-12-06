@@ -11,6 +11,7 @@
 
 Plugin Usage
 * [Getting a hopper/chest](https://github.com/SlowTomato/HopperSorter-Wiki/wiki/Getting-hoppers-fuel-chest)
+* [Removing hopper](https://github.com/SlowTomato/HopperSorter-Wiki/wiki/Removing-hopper)
 * [Craft hopper/chest & Edit recipe](https://github.com/SlowTomato/HopperSorter-Wiki/wiki/Crafting-hopper-chest)
 
 Configuration
