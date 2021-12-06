@@ -23,6 +23,7 @@ HopperSorter is a plugin that had been develop by SlowTomato for few months. Hop
 - [x] 1.15.x
 - [x] 1.16.x
 - [x] 1.17.x
+- [x] 1.18
 
 ### Supported Database
 
@@ -37,7 +38,6 @@ HopperSorter is a plugin that had been develop by SlowTomato for few months. Hop
 The plugin has some requirements to able to run on the server
 
 * [Vault](https://dev.bukkit.org/projects/vault)
-* Permission Plugin (that support vault) 
 
 [**Join the discord server if you need any help**](https://discord.com/invite/FJ5Q4uN)
 
