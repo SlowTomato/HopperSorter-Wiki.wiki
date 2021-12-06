@@ -1,0 +1,9 @@
+Fuel chest is a special chest, used for giving power to hoppers. If you right click on the hopper, click the redstone repeater, you will see a coal item that showing how much power the hopper currently has.
+
+![](https://imgur.com/wupoMf7.png)
+
+When the hopper doesn't have enough power to transfer the item, it will automatically take the fuel (depends what you have set in your `config.yml`) to give itself power.
+
+![](https://github.com/SlowTomato/HopperSorter-Wiki/blob/master/images/fuel.gif)
+
+Note: Each player can only place 1 fuel chest. Once the player place the chest, all his hoppers will automatically takes fuel from that chest when it is out of power
