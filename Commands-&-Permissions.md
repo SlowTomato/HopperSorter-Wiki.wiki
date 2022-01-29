@@ -36,7 +36,7 @@ hoppersorter.hopper.itemsuction.amount.\<value\> | The amount of itemstack it wi
 ### Admin Commands/Permissions
 Commands | Permissions | Usage
 -------- | ----------- | -----
-- | hoppersorter.admin.command | View all admin commands
+| - | hoppersorter.admin.command | View all admin commands
 /hoppersorter reload | hoppersorter.admin.reload | Reload all the configs
 /hoppersorter givehopper [player] [power] [amount] [level] | hoppersorter.admin.hopper | Give a hoppersorter to a player
 /hoppersorter givechest [player] | hoppersorter.admin.chest | Give a fuel storage to a player
