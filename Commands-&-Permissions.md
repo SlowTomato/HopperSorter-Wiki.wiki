@@ -39,10 +39,10 @@ Commands | Permissions | Usage
 /hoppersorter reload | hoppersorter.admin.reload | Reload all the configs
 /hoppersorter givehopper [player] [power] [amount] [level] | hoppersorter.admin.hopper | Give a hoppersorter to a player
 /hoppersorter givechest [player] | hoppersorter.admin.chest | Give a fuel storage to a player
-/hoppersorter lock [player] [type] [reason] | hoppersorter.admin.pause | lock player's hoppers with a given reason.
-/hoppersorter unlock [player] | hoppersorter.admin.resume | Unlock player's hoppers
-/hoppersorter stopall | hoppersorter.admin.pauseall | Pause all the hoppersorter 
-/hoppersorter resumeall | hoppersorter.admin.resumeall | Resume all the hoppersorter 
+/hoppersorter lock [player] [type] [reason] | hoppersorter.admin.lock | lock player's hoppers with a given reason.
+/hoppersorter unlock [player] | hoppersorter.admin.unlock | Unlock player's hoppers
+/hoppersorter stopall | hoppersorter.admin.stopall | Pause all the hoppersorter 
+/hoppersorter resume | hoppersorter.admin.resume | Resume all the hoppersorter 
 /hoppersorter recalc [*/player] | hoppersorter.admin.recalc | Recalculate the amount of hopper the island has
 /hoppersorter info | hoppersorter.admin.info | Show the current amount of hoppersorter are activated in the server
 /hoppersorter version | hoppersorter.admin.version | Check the plugin version
