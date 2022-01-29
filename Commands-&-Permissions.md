@@ -43,7 +43,7 @@ Commands | Permissions | Usage
 /hoppersorter unlock [player] | hoppersorter.admin.unlock | Unlock player's hoppers
 /hoppersorter stopall | hoppersorter.admin.stopall | Pause all the hoppersorter 
 /hoppersorter resume | hoppersorter.admin.resume | Resume all the hoppersorter 
-/hoppersorter recalc [*/player] | hoppersorter.admin.recalc | Recalculate the amount of hopper the island has
+/hoppersorter recalc [*/player] | hoppersorter.admin.recalc | Recalculate the amount of hopper on the island
 /hoppersorter info | hoppersorter.admin.info | Show the current amount of hoppersorter are activated in the server
 /hoppersorter version | hoppersorter.admin.version | Check the plugin version
 | - | hoppersorter.admin.bypass | Have access to all hopper and able to link block in other player's island
