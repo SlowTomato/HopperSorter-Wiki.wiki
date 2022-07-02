@@ -47,4 +47,4 @@ Commands | Permissions | Usage
 /hoppersorter recalc [*/player] | hoppersorter.admin.recalc | Recalculate the amount of hopper on the island
 /hoppersorter info | hoppersorter.admin.info | Show the current amount of hoppersorter are activated in the server
 /hoppersorter version | hoppersorter.admin.version | Check the plugin version
-| - | hoppersorter.admin.bypass | Have access to all hopper and able to link block in other player's island
+| - | hoppersorter.admin.bypass | Have access to all the hopper, also bypass the restriction of not allowed linking block in protected area
