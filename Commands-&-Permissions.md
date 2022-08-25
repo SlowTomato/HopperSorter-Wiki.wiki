@@ -16,6 +16,7 @@ If player doesn't have these permissions (e.g `hoppersorter.hopper.limit.10`), i
 
 Permissions | Usage |
 ----------- | ----- |
+hoppersorter.hopper.use | Able to use hoppersorter. |
 hoppersorter.hopper.place | Able to place hoppersorter. |
 hoppersorter.hopper.power.\<value\> | The maximum power that player's hopper can have. <br /> `-1` is allowed for the value. |
 hoppersorter.hopper.limit.\<value\> | X amount of the hoppersorter that player can place. <br /> `-1` is allowed for the value. |
