@@ -12,7 +12,7 @@
 Plugin Usage
 * [Getting a hopper/chest](https://github.com/SlowTomato/HopperSorter-Wiki/wiki/Getting-hoppers-fuel-chest)
 * [Removing hopper](https://github.com/SlowTomato/HopperSorter-Wiki/wiki/Removing-hopper)
-* [Craft hopper/chest & Edit recipe](https://github.com/SlowTomato/HopperSorter-Wiki/wiki/Crafting-hopper-chest)
+* [Craft hopper/chest & Edit recipe](https://github.com/SlowTomato/HopperSorter-Wiki/wiki/Crafting-hopper-and-chest)
 * [Usage of fuel chest](https://github.com/SlowTomato/HopperSorter-Wiki/wiki/Usage-of-Fuel-Chest)
 * [Hopper Status](https://github.com/SlowTomato/HopperSorter-Wiki/wiki/Hopper-status)
 * [Redstone Activation](https://github.com/SlowTomato/HopperSorter-Wiki/wiki/Redstone-Activation)
