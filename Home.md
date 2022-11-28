@@ -4,6 +4,7 @@
 * [Supported server version](#supported-version)
 * [Requirements](#requirements)
 * [Commands/Permissions](Commands-&-Permissions)
+* [Plugin Usage](Plugin-Usage)
 * [Configuration](Configuration)
 
 ### About the plugin
