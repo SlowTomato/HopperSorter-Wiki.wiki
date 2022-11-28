@@ -1,0 +1,6 @@
+* [Default config.yml](https://github.com/SlowTomato/HopperSorter_public/wiki/Default-config.yml)
+* [Custom model data (GUI item)](https://github.com/SlowTomato/HopperSorter_public/wiki/Custom-model-data)
+* [Custom head (GUI item)](https://github.com/SlowTomato/HopperSorter_public/wiki/How-to-add-custom-head-into-gui)
+    * [Supported head plugin](https://github.com/SlowTomato/HopperSorter_public/wiki/How-to-add-custom-head-into-gui#supported-custom-head-plugin)
+    * [1.12 to latest version](https://github.com/SlowTomato/HopperSorter_public/wiki/How-to-add-custom-head-into-gui#above-112)
+    * [1.8 to 1.11](https://github.com/SlowTomato/HopperSorter_public/wiki/How-to-add-custom-head-into-gui#below-112)
