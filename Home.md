@@ -25,13 +25,13 @@ HopperSorter is a plugin that had been develop by SlowTomato for few months. Hop
 - [x] 1.16.x
 - [x] 1.17.x
 - [x] 1.18.x
-- [x] 1.19
-- [x] 1.19.1
-- [x] 1.19.2
+- [x] 1.19.x
+- [x] 1.20.x
+- [x] 1.21
 
 ### Supported Database
 
-- Yaml (deprecated, might be removed in the future version)
+- Yaml (deprecated, will be removed in V3)
 - Sqlite (default)
 - MySql
 - MongoDb
