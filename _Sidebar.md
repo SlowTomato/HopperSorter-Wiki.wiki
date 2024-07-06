@@ -1,9 +1,12 @@
 [Home](https://github.com/SlowTomato/HopperSorter_public/wiki)
-* [What's new in v3](https://github.com/SlowTomato/HopperSorter-Wiki/wiki/What's-new-in-V3)
 * [About the plugin](https://github.com/SlowTomato/HopperSorter_public/wiki#about-the-plugin)
 * [Supported server version](https://github.com/SlowTomato/HopperSorter_public/wiki#supported-version)
 * [Supported database](https://github.com/SlowTomato/HopperSorter_public/wiki#supported-version)
 * [Requirements](https://github.com/SlowTomato/HopperSorter_public/wiki#supported-version)
+
+Major Update - v3
+* [What's new in v3](https://github.com/SlowTomato/HopperSorter-Wiki/wiki/What's-new-in-V3)
+* [v2 to v3 migration](https://github.com/SlowTomato/HopperSorter-Wiki/wiki/v2-to-v3-migration-guide)
 
 [Commands & Permissions](https://github.com/SlowTomato/HopperSorter_public/wiki/Commands-&-Permissions#commandspermissions)
 * [Player permissions](https://github.com/SlowTomato/HopperSorter_public/wiki/Commands-&-Permissions#player-permissions)
