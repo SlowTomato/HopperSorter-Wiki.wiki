@@ -69,9 +69,21 @@ Average|Move to next block after each transfer.
 
 <img src="https://github.com/SlowTomato/HopperSorter-Wiki/assets/41326473/c29fdaf7-c3be-4b73-aa16-cc3434d70bf9" width="500" />
 
+## Fuel Storage Rework
+
+- Player are allowed to place more than one fuel storage now. 
+- Player has to link the hopper to the fuel storage in order to automatically refill the power
+- New permission are added for the fuel storage 
+
+| Permission | Info |
+|----|----|
+hoppersorter.fuelstorage.limit.`<amount>`| The max amount of fuel storage a player can place|
+hoppersorter.fuelstorage.distance.`<amount>`| The max distance of fuel storage the hopper can link to|
 
 ## Others
 
 - Added support for DisplayShop
 - YAML database is removed, SQLite is the default type of the database
 - Code optimization
+- `{MATERIAL}` placeholder is temporarily removed
+- New placeholder are added for link block message: `{LOCATION_WORLD}`, `{LOCATION_X}`, `{LOCATION_Y}`, `{LOCATION_Z}`
