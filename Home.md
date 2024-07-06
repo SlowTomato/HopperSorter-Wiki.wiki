@@ -1,13 +1,5 @@
 # HopperSorter
 
-* [What's new in v3](https://github.com/SlowTomato/HopperSorter-Wiki/wiki/What's-new-in-V3)
-* [About the plugin](#about-the-plugin)
-* [Supported server version](#supported-version)
-* [Requirements](#requirements)
-* [Commands/Permissions](Commands-&-Permissions)
-* [Plugin Usage](Plugin-Usage)
-* [Configuration](Configuration)
-
 ### About the plugin
 
 HopperSorter is a plugin that had been develop by SlowTomato for few months. HopperSorter can sort the item from the chest and then transfer the item to the block(chest, furnace or other block that has a inventory) that player set in the hopper.
