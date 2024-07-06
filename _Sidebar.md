@@ -1,4 +1,5 @@
 [Home](https://github.com/SlowTomato/HopperSorter_public/wiki)
+* [What's new in v3](https://github.com/SlowTomato/HopperSorter-Wiki/wiki/What's-new-in-V3)
 * [About the plugin](https://github.com/SlowTomato/HopperSorter_public/wiki#about-the-plugin)
 * [Supported server version](https://github.com/SlowTomato/HopperSorter_public/wiki#supported-version)
 * [Supported database](https://github.com/SlowTomato/HopperSorter_public/wiki#supported-version)
