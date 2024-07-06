@@ -1,5 +1,3 @@
-
-# v2.x.x to v3.x.x
 If you were using v2.x.x and want to upgrade to v3.x.x. There are steps you **MUST** follow in order to keep the player's data.
 
 1. Ensure you are at the latest version of v2 installed on your server.
