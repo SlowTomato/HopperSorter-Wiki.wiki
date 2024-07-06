@@ -6,7 +6,7 @@ If you were using v2.x.x and want to upgrade to v3.x.x. There are steps you **MU
 4. Install latest version of v3 and restart your server
 5. Read the output from the HopperSorter when it is updating the configuration files.
     * You will need to change the slot number for the GUI item if you see the output below in your console
-        > X in Y.yml has been set to 0 due to the size of inventory is smaller than the default value
+        * `X in Y.yml has been set to 0 due to the size of inventory is smaller than the default value`
 6. Once the plugin shows `Finished loading data`, type `/hs import data.json confirm`
     * Note: If you were using `YAML` as database, you will need to change to other type of database in the config.yml
         ```yaml
