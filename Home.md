@@ -1,5 +1,6 @@
 # HopperSorter
 
+* [What's new in v3](https://github.com/SlowTomato/HopperSorter-Wiki/wiki/What's-new-in-V3)
 * [About the plugin](#about-the-plugin)
 * [Supported server version](#supported-version)
 * [Requirements](#requirements)
