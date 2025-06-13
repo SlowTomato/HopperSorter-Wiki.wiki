@@ -1,3 +1,6 @@
+## Wiki is moved to [HERE](https://slowtomato-1.gitbook.io/hoppersorter-wiki/)
+
+
 [Home](https://github.com/SlowTomato/HopperSorter_public/wiki)
 * [About the plugin](https://github.com/SlowTomato/HopperSorter_public/wiki#about-the-plugin)
 * [Supported server version](https://github.com/SlowTomato/HopperSorter_public/wiki#supported-version)
